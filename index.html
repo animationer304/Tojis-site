@@ -1,0 +1,216 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toji's Site</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0b0c10;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #1a1c23, #08080a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  text-align: center;
+  transition: opacity 1s ease;
+}
+
+#welcome h1 {
+  font-size: 40px;
+}
+
+#password {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #1a1c23, #08080a);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.box {
+  width: 90%;
+  max-width: 360px;
+  padding: 30px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #111827;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#error {
+  display: none;
+  color: #f87171;
+  margin-top: 12px;
+}
+
+#site {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.header {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  text-align: center;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.chat {
+  position: absolute;
+  right: 15px;
+  bottom: 70px;
+  width: 230px;
+  padding: 10px;
+  background: rgba(0,0,0,0.9);
+  border: 1px solid red;
+  color: #ef4444;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 4;
+}
+</style>
+</head>
+
+<body>
+
+<div id="welcome">
+  <h1>Welcome to Toji's site</h1>
+</div>
+
+<div id="password">
+  <div class="box">
+    <h2>Enter Password</h2>
+
+    <input
+      id="pass"
+      type="password"
+      placeholder="Enter password..."
+    >
+
+    <button onclick="checkPassword()">Enter</button>
+
+    <div id="error">
+      Incorrect password. Try again.
+    </div>
+  </div>
+</div>
+
+<div id="site">
+
+  <div class="header">
+    Toji's site
+  </div>
+
+  <iframe
+    src="https://f004.backblazeb2.com/file/mathnotes/index.html"
+    title="Toji's Site"
+    sandbox="allow-scripts allow-same-origin allow-forms">
+  </iframe>
+
+  <div class="chat">
+    don't click on live chat u will get stuck there I will fix soon
+  </div>
+
+</div>
+
+<script>
+
+setTimeout(function() {
+
+  document.getElementById("welcome").style.opacity = "0";
+
+  setTimeout(function() {
+
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("password").style.display = "flex";
+
+  }, 1000);
+
+}, 2000);
+
+
+function checkPassword() {
+
+  var password = document.getElementById("pass").value;
+
+  if (password.toLowerCase() === "toji_1") {
+
+    document.getElementById("password").style.display = "none";
+    document.getElementById("site").style.display = "block";
+
+  } else {
+
+    document.getElementById("error").style.display = "block";
+    document.getElementById("pass").value = "";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+</html>
